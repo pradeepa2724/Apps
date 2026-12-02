@@ -11,12 +11,14 @@ services:
       POSTGRES_PASSWORD: postgres
 
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
   app:
     build: .
     image: weather-app
     container_name: elastic-swanson-compose
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/weatherdb
 
     ports:
       - "8080:8080"
