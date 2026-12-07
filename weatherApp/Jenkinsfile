@@ -1,21 +1,22 @@
-pipeline{
+pipeline {
     agent any
-    tools{
+    tools {
         maven 'Maven3'
     }
     stages{
-        stage('build'){
-            steps{
-             dir('weatherApp') {
-                sh 'mvn clean package'
-            }
-            }
-        }
-        stage('docker build'){
+       stage('Build'){
             steps{
                 dir('weatherApp'){
-                sh 'docker build -t weatherapp:latest .'
+                    sh 'mvn clean package'
+                    sh 'ls target'
+                }
             }
+        }
+        stage('Docker build'){
+            steps{
+                dir('weatherApp'){
+                    sh 'docker build -t weatherapp:latest .'
+                }
             }
         }
     }
