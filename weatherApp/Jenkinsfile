@@ -19,5 +19,14 @@ pipeline {
                 }
             }
         }
+        stage('Push image'){
+        steps{
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+             sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+             sh 'docker tag weatherapp:latest pradeepa3008/weather-app:$BUILD_NUMBER'
+             sh 'docker push pradeepa3008/weather-app:$BUILD_NUMBER'
+        }
+        }
+       }
     }
 }
