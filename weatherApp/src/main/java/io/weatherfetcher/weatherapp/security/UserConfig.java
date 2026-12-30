@@ -17,7 +17,7 @@ public class UserConfig {
                 .roles("USER")
                 .build();
         UserDetails admin= User
-                .withUsername("Admin")
+                .withUsername("admin")
                 .password("{noop}password")
                 .roles("ADMIN")
                 .build();
